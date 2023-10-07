@@ -30,7 +30,7 @@ There are other ways to edit Jupyter notebook files in Neovim. Most notably
 file, convert it automatically to plain-text and display it in a temporary buffer, and then convert
 it back again when you write.
 
-> ![NOTE] I've never used this tool, and cannot provide support for it.
+> [!NOTE] I've never used this tool, and cannot provide support for it.
 
 ## Code Running
 

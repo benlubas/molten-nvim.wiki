@@ -18,7 +18,7 @@ are optional and are only necessary if you would like image support.
 rendering images. It has a luarock dependency, so go over there to get that working!
 
 #### Python Deps
-> ![NOTE]
+> [!NOTE]
 > It's recommended that you install python packages in a virtual environment as outlined in the
 > [venv guide](https://github.com/benlubas/molten-nvim/wiki/virtual_environments)
 
@@ -39,7 +39,7 @@ rendering images. It has a luarock dependency, so go over there to get that work
 - `dotnet tool install -g Microsoft.dotnet-interactive`
 - `dotnet interactive jupyter install`
 
-> ![NOTE]
+> [!NOTE]
 > I personally do not use .NET, all the tooling for .NET is working in theory, but hasn't been
 > tested by myself. This is something Magma supported, and there's no reason that it shouldn't still
 > work, but I'll be able to provide limited help here.
