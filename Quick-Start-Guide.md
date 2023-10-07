@@ -18,7 +18,7 @@ are optional and are only necessary if you would like image support.
 rendering images. It has a luarock dependency, so go over there to get that working!
 
 #### Python Deps
-> [!NOTE]
+
 > It's recommended that you install python packages in a virtual environment as outlined in the
 > [venv guide](https://github.com/benlubas/molten-nvim/wiki/virtual_environments)
 
