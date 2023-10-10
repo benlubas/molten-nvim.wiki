@@ -30,7 +30,7 @@ There are other ways to edit Jupyter notebook files in Neovim. Most notably
 file, convert it automatically to plain-text and display it in a temporary buffer, and then convert
 it back again when you write.
 
-> [!NOTE] I've never used this tool, and cannot provide support for it.
+_I've never used this tool, and cannot provide support for using it with Molten._
 
 ## Code Running
 
@@ -42,15 +42,22 @@ is with a little bit of lua scripting.
 ### Quarto Code Runner
 
 [quarto_code_runner.lua](https://github.com/benlubas/.dotfiles/blob/ce11920cb787f59d2f6d4ffc506549232e232fbf/nvim/lua/benlubas/quarto_code_runner.lua)
-is a small script that I've written to help easily run code in a `qmd` document. It uses Molten to
-run python code, and Conjure to run Rust.
+is a small script that I've written to help easily run code in a `qmd` document. I want to emphasise
+that I wrote this for _myself_, so this is not a ready made plugin for others to use (...yet).
+
+It uses Molten to run python code (and latex blocks), and Conjure to run Rust.
 
 I plan to continue to add more language support as I need it. Anyone is welcome to take and modify
 this code for their own purposes, so if you would like to have a similar setup, just grab the file
 above, and throw it into your config. If you only plan to write qmd documents with code cells that
 Molten supports, you can rip out the conjure stuff entirely.
 
+_editors note: I read that sentence again and remembered that Molten does technically support just
+due to the [EVCXR Jupyter Kernel](https://github.com/evcxr/evcxr/blob/main/evcxr_jupyter/README.md).
+So I'll be looking into that at some point in the future._
+
 #### Run mappings
+
 using the functions from the file above, we can setup mappings like this:
 
 ```lua
@@ -62,7 +69,10 @@ vim.keymap.set("n", "<localleader>rl", M.run_line,
     { desc = "run line", buffer = true })
 ```
 
+_These mappings only work inside of code blocks in quarto documents, and work for any language
+supported by the quarto code runner script._
+
 We get two mappings for running code by the cell, and another mapping for running code by line. Note
 that Molten ships with a command `:MoltenEvaluateLine` which also runs a line of code. The
 difference here is that `quarto_code_runner.run_line` is aware of the code cell that it's in, and
-will send code to the correct code runner (either Molten or Conjure depending on the language)
+will send code to the correct code runner (either Molten or Conjure depending on the language).

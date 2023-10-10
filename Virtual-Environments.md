@@ -9,8 +9,9 @@ version requirements. If you want to use this plugin with venv, you shouldn't ha
 Molten's dependencies to your project's virtual environment, that's what this guide is for.
 
 To facilitate the creation and activation of 'global' virtual environments, I use a [venv
-wrapper](https://gist.github.com/benlubas/5b5e38ae27d9bb8b5c756d8371e238e6). This is not necessary,
-it's just a nice to have.
+wrapper](https://gist.github.com/benlubas/5b5e38ae27d9bb8b5c756d8371e238e6). I would definitely
+recommend a wrapper script of some kind if you are a python dev. If you're just installing these
+deps to use Molten with a non-python kernel, you can skip the wrapper without much worry.
 
 ## Create a Virtual Environment
 
@@ -61,3 +62,23 @@ python -m ipykernel install --user --name project_name
 
 Now, launch Neovim with the project venv active. You should be able to run `:MoltenInit
 project_name` to start a Kernel for your project virtual environment.
+
+### Automatically launch the correct Kernel
+
+Assuming you followed the steps above, you may now have multiple python kernels all with names that
+match their corresponding virtual environment. Calling `:MoltenInit` and selecting an option all the
+time is kinda annoying, instead, we can add this mapping, which allows you to automatically
+initialize the correct kernel.
+
+```lua
+vim.keymap.set("n", "<localleader>ip", function()
+  local venv = os.getenv("VIRTUAL_ENV")
+  if venv ~= nil then
+    -- in the form of /home/benlubas/.virtualenvs/VENV_NAME
+    venv = string.match(venv, "/.+/(.+)")
+    vim.cmd(("MoltenInit %s"):format(venv))
+  else
+    vim.cmd("MoltenInit python3")
+  end
+end, { desc = "Initialize Molten for python3", silent = true, noremap = true })
+```

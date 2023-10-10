@@ -14,13 +14,47 @@ This plugin has many dependencies if you would like the full experience. Most of
 are optional and are only necessary if you would like image support.
 
 #### Image.nvim
+
 [Image.nvim](https://github.com/3rd/image.nvim) is a neovim plugin that provides an api for
-rendering images. It has a luarock dependency, so go over there to get that working!
+rendering images. Rending images in the terminal is not the most straight forward thing in the
+world. As such, I'd recommend clicking that link, configuring image.nvim, making sure it works
+with their builtin markdown integration, and then coming back here to finish setting up Molten.
+
+##### After Image.nvim is working
+
+There are a few image.nvim config options that will dramatically improve your experience. Here is
+a sample configuration that leaves out the document integrations (note if you want to disable these,
+please see the [image.nvim](https://github.com/3rd/image.nvim) readme.
+
+```lua
+-- image nvim options table. Pass to `require('image').setup`
+{
+  backend = "kitty", -- Kitty will provide the best experience, but you need a compatible terminal
+  integrations = {}, -- do whatever you want with image.nvim's integrations
+  max_width = 100,
+  max_height = 12,
+  max_height_window_percentage = math.huge,
+  max_width_window_percentage = math.huge,
+  window_overlap_clear_enabled = true, -- toggles images when windows are overlapped
+  window_overlap_clear_ft_ignore = { "cmp_menu", "cmp_docs", "" },
+},
+```
+
+**Important**: `max_width` and `max_height` _must_ be set, or large images can cause your terminal
+to crash. I recommend the values 100 and 12, that feels natural to me, but feel free to increase or
+decrease as you see fit (font size will make a large difference here).
+
+Less important but still important: Setting `max_height_window_percentage` to `math.huge` is
+necessary for Molten to render output windows at the correct dimensions. This value defaults to
+50 or 60%, and for a plugin like Molten, which tries to display a window that's only as tall as it
+needs to be, window percentage caps are problematic. Note that even setting this value to 100% is not
+enough, as this can cause images to be resized instead of cropped when the molten output window is
+partially off-screen, and the image is (until you scroll) taller than the window.
 
 #### Python Deps
 
-> It's recommended that you install python packages in a virtual environment as outlined in the
-> [venv guide](https://github.com/benlubas/molten-nvim/wiki/virtual_environments)
+**Note**: It's recommended that you install python packages in a virtual environment as outlined in
+the [venv guide](https://github.com/benlubas/molten-nvim/wiki/virtual_environments)
 
 **Absolutely necessary python packages:**
 - [`pynvim`](https://github.com/neovim/pynvim) (for the Remote Plugin API)
@@ -40,9 +74,9 @@ rendering images. It has a luarock dependency, so go over there to get that work
 - `dotnet interactive jupyter install`
 
 > [!NOTE]
-> I personally do not use .NET, all the tooling for .NET is working in theory, but hasn't been
-> tested by myself. This is something Magma supported, and there's no reason that it shouldn't still
-> work, but I'll be able to provide limited help here.
+> I personally do not use .NET (nor have I ever), all the tooling for .NET is working in theory, but
+> hasn't been tested by myself. This is something Magma supported, and there's no reason that it
+> shouldn't still work, but I'll be able to provide limited help here.
 
 <details>
   <summary>Lazy</summary>
@@ -54,10 +88,10 @@ return {
         dependencies = { "3rd/image.nvim" },
         build = ":UpdateRemotePlugins",
         init = function()
-            vim.g.molten_output_window_borders = false
-            vim.g.molten_auto_open_output = false
+            -- these are examples, not defaults. Please see the readme
             vim.g.molten_image_provider = "image.nvim"
-            vim.g.molten_enter_output_behavior = "open_then_enter"
+            vim.g.molten_output_win_border = "rounded" -- ':h nvim_open_win()' -> border option
+            vim.g.molten_auto_open_output = false
         end,
     },
     {
@@ -66,10 +100,10 @@ return {
         commit = "16f5407",
         opts = {
             backend = "kitty", -- whatever backend you would like to use
-            -- max_width = 100,
-            -- max_height = 16,
-            max_height_window_percentage = 100,
-            max_width_window_percentage = 100,
+            max_width = 100,
+            max_height = 12,
+            max_height_window_percentage = math.huge,
+            max_width_window_percentage = math.huge,
             window_overlap_clear_enabled = true, -- toggles images when windows are overlapped
             window_overlap_clear_ft_ignore = { "cmp_menu", "cmp_docs", "" },
         },
