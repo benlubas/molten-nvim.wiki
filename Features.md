@@ -38,6 +38,7 @@ moves
     - Allows for cropped images
     - CairoSVG is no longer required for rendering svg. The ImageMagic dependency of Image.nvim
     handles that for us
+    - Arbitrary image support
 - Graceful LaTeX image rendering errors
 - Many bug fixes, notably:
     - Run status is working again

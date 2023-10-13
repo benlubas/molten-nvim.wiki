@@ -68,6 +68,9 @@ the [venv guide](https://github.com/benlubas/molten-nvim/wiki/virtual_environmen
     your machine as well as the following executables: `pdftopnm`, `pnmtopng`, `pdfcrop` which you
     can find through your system package manager.
 - `plotly` and `kaleido` (for displaying Plotly figures)
+    - In order to render plotly figures I've also needed `nbformat` installed in the project venv,
+    unfortunately installing it in the neovim venv did not work (see [venv
+    guide](https://github.com/benlubas/molten-nvim/wiki/virtual_environments))
 - `pyperclip` if you want to use `molten_copy_output`
 
 #### .NET Deps
