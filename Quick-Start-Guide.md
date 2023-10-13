@@ -5,9 +5,6 @@ than quick in the interest of explaining what's necessary and what's not.
 
 ## Installation
 
-I'm including an example for lazy.nvim, but any package manager that can pin versions is will work
-just as well.
-
 ### Dependencies
 
 This plugin has many dependencies if you would like the full experience. Most of these dependencies
@@ -31,11 +28,11 @@ please see the [image.nvim](https://github.com/3rd/image.nvim) readme.
 {
   backend = "kitty", -- Kitty will provide the best experience, but you need a compatible terminal
   integrations = {}, -- do whatever you want with image.nvim's integrations
-  max_width = 100,
-  max_height = 12,
-  max_height_window_percentage = math.huge,
+  max_width = 100, -- tweak to preference
+  max_height = 12, -- ^
+  max_height_window_percentage = math.huge, -- this is necessary for a good experience
   max_width_window_percentage = math.huge,
-  window_overlap_clear_enabled = true, -- toggles images when windows are overlapped
+  window_overlap_clear_enabled = true,
   window_overlap_clear_ft_ignore = { "cmp_menu", "cmp_docs", "" },
 },
 ```
@@ -61,7 +58,11 @@ the [venv guide](https://github.com/benlubas/molten-nvim/wiki/virtual_environmen
 - [`jupyter_client`](https://github.com/jupyter/jupyter_client) (for interacting with Jupyter)
 
 **Packages only required for their specific image support:**
-- [`cairosvg`](https://cairosvg.org/) (for displaying SVG images)
+- [`cairosvg`](https://cairosvg.org/) (for displaying transparent SVG images)
+    - If you don't have cariosvg installed, we fallback to image.nvim's svg support, which uses the
+      ImageMagic library. From what I've gathered, this library has differing levels of support for
+      SVGs with transparent backgrounds. So I'd recommend trying to get away without cairo, and only
+      installing it if you notice an issue.
 - [`pnglatex`](https://pypi.org/project/pnglatex/) (for displaying TeX formulas)
     - Note that this has additional, non-pip, dependencies. You need a TeX distribution installed on
     your machine as well as the following executables: `pdftopnm`, `pnmtopng`, `pdfcrop` which you
@@ -78,8 +79,7 @@ the [venv guide](https://github.com/benlubas/molten-nvim/wiki/virtual_environmen
 > hasn't been tested by myself. This is something Magma supported, and there's no reason that it
 > shouldn't still work, but I'll be able to provide limited help here.
 
-<details>
-  <summary>Lazy</summary>
+### Sample Lazy.nvim Config
 
 ```lua
 return {
@@ -90,14 +90,13 @@ return {
         init = function()
             -- these are examples, not defaults. Please see the readme
             vim.g.molten_image_provider = "image.nvim"
-            vim.g.molten_output_win_border = "rounded" -- ':h nvim_open_win()' -> border option
+            vim.g.molten_output_win_max_height = 20
             vim.g.molten_auto_open_output = false
         end,
     },
     {
         -- see the image.nvim readme for more information about configuring this plugin
         "3rd/image.nvim",
-        commit = "16f5407",
         opts = {
             backend = "kitty", -- whatever backend you would like to use
             max_width = 100,
@@ -111,4 +110,10 @@ return {
 },
 ```
 
-</details>
+### A Note on Remote Plugins
+
+Molten is a remote plugin. This means that the first time you install, and after you update Molten
+you need to run the `:UpdateRemotePlugins` command in Neovim. This can be done with some package
+mangers (like Lazy for example) automatically.
+
+But if things aren't working, make sure that you run that command and then restart your editor.
