@@ -48,6 +48,23 @@ needs to be, window percentage caps are problematic. Note that even setting this
 enough, as this can cause images to be resized instead of cropped when the molten output window is
 partially off-screen, and the image is (until you scroll) taller than the window.
 
+
+##### Pinning Image.nvim version
+
+Image.nvim is still in it's early stages, and as such, breaks more often than other plugins. For the
+most reliable experience with Molten, you should pin the version of image.nvim that you use.
+
+Different package managers allow for pinning versions differently, so please refer to your package
+manager's documentation if you don't use Lazy.
+
+> [!NOTE] Note that I will always use the latest version of image.nvim, and will try to keep this
+> wiki up to date with the last working version. But if you're having issues with the version listed
+> here, please first try the latest image.nvim version, and then open an issue or wiki pr.
+
+```lua
+version = "1.1.0",
+```
+
 #### Python Deps
 
 **Note**: It's recommended that you install python packages in a virtual environment as outlined in
