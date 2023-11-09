@@ -1,7 +1,7 @@
 Welcome to the molten-nvim wiki!
 
 If you're new, check out the [quick start guide](Not-So-Quick-Start-Guide), and the
-[virtual environments guide](setting-started/Virtual-Environments).
+[virtual environments guide](Virtual-Environments).
 
 A full list of features for the curious can be found on the [Features](Features) page.
 
