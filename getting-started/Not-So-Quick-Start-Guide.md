@@ -137,3 +137,10 @@ you need to run the `:UpdateRemotePlugins` command in Neovim. This can be done w
 mangers (like Lazy for example) automatically.
 
 But if things aren't working, make sure that you run that command and then restart your editor.
+
+### Customize
+
+The README is the best resource for customization info. Additionally, you'll want to setup some
+keybinds for common commands like `:MoltenEvaluateVisual`, more information about doing this is also
+in the README!
+
