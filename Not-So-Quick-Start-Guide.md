@@ -68,7 +68,7 @@ version = "1.1.0",
 #### Python Deps
 
 **Note**: It's recommended that you install python packages in a virtual environment as outlined in
-the [venv guide](https://github.com/benlubas/molten-nvim/wiki/virtual_environments)
+the [venv guide](Virtual-Environments)
 
 **Absolutely necessary python packages:**
 - [`pynvim`](https://github.com/neovim/pynvim) (for the Remote Plugin API)
@@ -87,7 +87,7 @@ the [venv guide](https://github.com/benlubas/molten-nvim/wiki/virtual_environmen
 - `plotly` and `kaleido` (for displaying Plotly figures)
     - In order to render plotly figures I've also needed `nbformat` installed in the project venv,
     unfortunately installing it in the neovim venv did not work (see [venv
-    guide](https://github.com/benlubas/molten-nvim/wiki/virtual_environments))
+    guide](Virtual-Environments))
 - `pyperclip` if you want to use `molten_copy_output`
 
 #### .NET Deps
