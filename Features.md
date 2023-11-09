@@ -7,6 +7,7 @@ make Molten
 ## Features From Magma
 
 - Start a kernel from a list of kernels
+- Attach to already running jupyter kernel
 - Send code to the Jupyter Kernel to run asynchronously
 - View output in a floating window below the `cell` that you ran, including image outputs
 - Cells are saved, and you can rerun them, they expand when you type, and you can pull up their
