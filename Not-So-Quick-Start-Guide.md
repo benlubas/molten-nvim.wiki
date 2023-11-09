@@ -1,4 +1,4 @@
-# Quick Start Guide
+# Not So Quick Start Guide
 
 This will walk you through the install, light configuration, and basic usage! It's a little less
 than quick in the interest of explaining what's necessary and what's not.
