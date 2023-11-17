@@ -59,7 +59,7 @@ manager's documentation if you don't use Lazy.
 
 > [!NOTE] Note that I will always use the latest version of image.nvim, and will try to keep this
 > wiki up to date with the last working version. But if you're having issues with the version listed
-> here, please first try the latest image.nvim version, and then open an issue or wiki pr.
+> here, please first try the latest image.nvim version, and then open an issue.
 
 ```lua
 version = "1.1.0",
@@ -107,6 +107,7 @@ return {
         "benlubas/molten-nvim",
         dependencies = { "3rd/image.nvim" },
         build = ":UpdateRemotePlugins",
+        version = "^1.0.0", -- use latest release < 2.0.0 to avoid breaking changes 
         init = function()
             -- these are examples, not defaults. Please see the readme
             vim.g.molten_image_provider = "image.nvim"
